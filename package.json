@@ -1,0 +1,119 @@
+{
+  "name": "AutoUpdateTime",
+  "displayName": "Insert header information",
+  "publisher": "alsritter",
+  "description": "The time used to automatically update the Markdown top bar, and the top bar is automatically generated when a new document is created",
+  "version": "0.4.0",
+  "engines": {
+    "vscode": "^1.46.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:UpdateTime.helloWorld",
+    "onLanguage:markdown"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "MyMarkdownPlugin.insertMarkdownColumn",
+        "title": "imd"
+      },
+      {
+        "command": "MyMarkdownPlugin.generateAITags",
+        "title": "Generate AI Tags"
+      }
+    ],
+    "keybindings": [
+      {
+        "key": "ctrl+m ctrl+t",
+        "command": "MyMarkdownPlugin.updateMarkdownTime",
+        "title": "update md Time"
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "als markdown",
+      "properties": {
+        "markdown.isRandom": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "**Whether to insert images randomly**\nYes or no?"
+        },
+        "markdown.imgArr": {
+          "default": [
+            "https://s1.ax1x.com/2020/06/19/Nu9RF1.jpg",
+            "https://s1.ax1x.com/2020/06/19/Nu9goR.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPfKO.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuP226.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPsa9.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPRxK.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPrVJ.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPcP1.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPy5R.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPg8x.jpg",
+            "https://s1.ax1x.com/2020/06/19/NuPhrD.jpg"
+          ],
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "markdownDescription": "Randomly selected images here"
+        },
+        "markdown.openaiBaseUrl": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "**OpenAI Base URL**\nEnter your OpenAI API base URL (e.g., https://api.openai.com/v1)"
+        },
+        "markdown.openaiApiKey": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "**OpenAI API Key**\nEnter your OpenAI API key for generating tags"
+        },
+        "markdown.openaiModel": {
+          "type": "string",
+          "default": "gpt-3.5-turbo",
+          "markdownDescription": "**OpenAI Model**\nThe model to use for generating tags (e.g., gpt-3.5-turbo, gpt-4, gpt-4-turbo)"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "node ./test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.46.0",
+    "@types/glob": "^7.1.1",
+    "@types/mocha": "^7.0.2",
+    "@types/node": "^13.11.0",
+    "eslint": "^6.8.0",
+    "glob": "^7.1.6",
+    "mocha": "^7.1.2",
+    "typescript": "^3.8.3",
+    "vscode-test": "^1.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/alsritter/mdAutoUpdateTime.git"
+  },
+  "bugs": {
+    "url": "https://gitee.com/alsritter/mdAutoUpdateTime/issues"
+  },
+  "homepage": "https://gitee.com/alsritter/mdAutoUpdateTime#readme",
+  "keywords": [
+    "markdown",
+    "time",
+    "update",
+    "header",
+    "frontmatter"
+  ],
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#C80000",
+    "theme": "dark"
+  }
+}
